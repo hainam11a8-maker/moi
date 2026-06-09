@@ -1,0 +1,181 @@
+/* --- BẢNG MÀU CAO CẤP NEWM.VN --- */
+:root {
+    --sidebar-bg: #0f0f0f;       /* Đen sâu */
+    --brand-bg: #000000;         /* Đen tuyệt đối cho Logo */
+    --sidebar-hover: #1e1e1e;    /* Xám đen khi di chuột */
+    --primary-color: #ff9f1c;    /* Cam rực rỡ (NEWM Brand) */
+    --text-main: #ffffff;        /* Trắng thuần */
+    --text-muted: #a0a0a0;       /* Xám bạc cho chữ phụ */
+    --bg-body: #f0f2f5;          /* Nền trang xám nhạt để nổi Card */
+    --white: #ffffff;
+}
+
+/* --- THIẾT LẬP CHUNG --- */
+body {
+    margin: 0; padding: 0;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+    background-color: var(--bg-body);
+    color: #333;
+}
+
+/* --- SIDEBAR CỐ ĐỊNH --- */
+.sidebar {
+    width: 260px; 
+    height: 100vh;
+    position: fixed;
+    top: 0; left: 0;
+    background-color: var(--sidebar-bg) !important;
+    z-index: 1000;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+    overflow-x: hidden;
+    transition: all 0.3s;
+}
+
+/* KHU VỰC LOGO - Tối ưu cho logo hình con sói */
+.brand-container {
+    padding: 30px 10px;
+    background-color: var(--brand-bg);
+    border-bottom: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.brand-logo-wrapper {
+    width: 80px; 
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    filter: brightness(0) invert(1); /* Chuyển logo sang trắng */
+    transform: scale(1.2);
+}
+
+.brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--text-main) !important;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.brand-dot { color: var(--primary-color); }
+
+/* THÔNG TIN NGƯỜI DÙNG & NĂM HỌC */
+.user-info-section {
+    padding: 15px;
+    background: #161616;
+    margin: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #252525;
+}
+
+.user-name-label {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.year-badge {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: #000;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid #333;
+}
+
+/* MENU ĐIỀU HƯỚNG */
+.sidebar nav { margin-top: 10px; }
+
+.nav-label {
+    padding: 20px 25px 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #555; 
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted) !important;
+    text-decoration: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar nav a i {
+    width: 30px;
+    font-size: 16px;
+}
+
+.sidebar nav a:hover {
+    color: var(--primary-color) !important;
+    background-color: var(--sidebar-hover);
+}
+
+.sidebar nav a.active {
+    background-color: #1a1a1a !important;
+    color: var(--text-main) !important;
+    border-left: 4px solid var(--primary-color) !important;
+}
+
+.sidebar nav a.active i {
+    color: var(--primary-color);
+}
+
+/* --- NỘI DUNG CHÍNH --- */
+.main-content {
+    margin-left: 260px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* --- CARD TRANG CHỦ --- */
+.card-custom {
+    border: none !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background-color: var(--white);
+    padding: 25px;
+    transition: all 0.3s ease-in-out;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.border-left-primary { 
+    border-left: 5px solid var(--primary-color) !important; 
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .sidebar { width: 70px; }
+    .sidebar .brand-name, .sidebar .nav-label, .sidebar .user-info-section, .sidebar span {
+        display: none;
+    }
+    .main-content { margin-left: 70px; }
+    .sidebar nav a { justify-content: center; padding: 15px 0; border-left: none; }
+    .sidebar nav a.active { border-left: none; color: var(--primary-color) !important; }
+}
